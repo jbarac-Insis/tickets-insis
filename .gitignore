@@ -1,0 +1,9 @@
+node_modules/
+.gradle/
+build/
+dist/
+.idea/
+*.log
+.env
+.claude/settings.local.json
+.sdd/

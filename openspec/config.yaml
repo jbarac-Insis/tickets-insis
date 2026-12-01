@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es (español rioplatense formal).
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: Tickets Insis, gestor de pedidos e incidentes que reemplaza a Jira en Insis.
+  Debe poder usarse como Jira desde Claude Code (MCP) y desde los artefactos de Claude,
+  y conservar toda la historia importada de Jira.
+
+  Stack (Programa Chaná, guía de onboarding de Insis):
+  - Backend: Kotlin + Spring Boot 4.x sobre JDK 21, Gradle con Kotlin DSL,
+    groupId com.insis, paquete base com.insis.tickets, puerto 8081.
+  - Frontend: React + TypeScript con Vite y ESLint, puerto 5173.
+  - Base de datos: PostgreSQL 16.
+  - Desarrollo en Windows (con WSL2 para las herramientas) sin Docker; PostgreSQL
+    instalado localmente.
+  - Despliegue: servidores Linux (y también Windows) con Java 21 y PostgreSQL 16,
+    como un único artefacto ejecutable instalado como servicio, sin Docker.
+  - Fuera de alcance de todos los cambios: Docker y docker-compose.
+
+  Referencia funcional: el prototipo Tickets Insis v1 (Node.js + MariaDB), cuyo
+  comportamiento describen estas specs. Los contratos de compatibilidad con Jira
+  están en referencia/contrato-compatibilidad-jira.md.
+
+rules:
+  proposal:
+    - Incluir siempre una sección "Fuera de alcance".
+    - Listar las capabilities en kebab-case.
+  specs:
+    - Cada requirement tiene al menos un scenario de error o caso límite.
+    - Los scenarios usan GIVEN / WHEN / THEN con valores concretos.
+    - Describir comportamiento observable; nada de clases, tablas ni librerías.
+  design:
+    - Todo diagrama en Mermaid embebido.
+    - Respetar CLAUDE.md (stack, puertos, convenciones).
+  tasks:
+    - Etiquetar cada tarea con [backend] o [frontend].

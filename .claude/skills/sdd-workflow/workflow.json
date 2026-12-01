@@ -1,0 +1,75 @@
+{
+  "log": ".sdd/workflow.log",
+  "steps": [
+    {
+      "id": "proposal",
+      "agent": "sdd-functional-analyst",
+      "after": [],
+      "reads": ["el brief aclarado"],
+      "writes": ["proposal.md"]
+    },
+    {
+      "id": "specs",
+      "agent": "sdd-functional-analyst",
+      "after": ["proposal"],
+      "reads": ["proposal.md"],
+      "writes": ["specs/**/*.md"]
+    },
+    {
+      "id": "design",
+      "agent": "sdd-architect",
+      "after": ["specs"],
+      "reads": ["specs/**/*.md"],
+      "writes": ["design.md", "tasks.md"]
+    },
+    {
+      "id": "backend",
+      "agent": "sdd-backend-dev",
+      "after": ["design"],
+      "optional": true,
+      "reads": ["specs/**/*.md", "design.md", "tasks.md", "hallazgos devueltos (verification-report.md, review-report.md o qa-reports/e2e-*.md), solo si la persona los devolvió"],
+      "writes": ["código backend", "tests unitarios"]
+    },
+    {
+      "id": "frontend",
+      "agent": "sdd-frontend-dev",
+      "after": ["design"],
+      "optional": true,
+      "reads": ["specs/**/*.md", "design.md", "tasks.md", "hallazgos devueltos (verification-report.md, review-report.md o qa-reports/e2e-*.md), solo si la persona los devolvió"],
+      "writes": ["código frontend", "tests de componente"]
+    },
+    {
+      "id": "qa",
+      "agent": "sdd-qa-engineer",
+      "after": ["backend", "frontend"],
+      "findings_to": ["backend", "frontend"],
+      "reads": ["specs/**/*.md"],
+      "writes": ["verification-report.md"]
+    },
+    {
+      "id": "review",
+      "agent": "sdd-code-reviewer",
+      "after": ["qa"],
+      "findings_to": ["backend", "frontend"],
+      "reads": ["specs/**/*.md", "verification-report.md", "el diff del código"],
+      "writes": ["review-report.md"]
+    },
+    {
+      "id": "e2e",
+      "agent": "sdd-e2e-tester",
+      "after": ["review"],
+      "skip_if": ["frontend"],
+      "findings_to": ["backend", "frontend"],
+      "reads": ["specs de las capabilities con interfaz (solo la UI; no las de API o backend)", "la app corriendo (frontend y backend)"],
+      "writes": ["<testDir>/<capability>/NN-<requirement>.spec.ts, un archivo por requirement de cada capability con interfaz", "qa-reports/e2e-<capability>.md, uno por capability con interfaz", "qa-reports/evidence/<capability>/**"]
+    },
+    {
+      "id": "docs",
+      "agent": "sdd-documentation-writer",
+      "after": ["e2e"],
+      "skip_if": ["frontend"],
+      "reads": ["specs/**/*.md", "verification-report.md", "qa-reports/e2e-*.md", "qa-reports/evidence/**"],
+      "writes": ["docs/manual-usuario/**", "mkdocs.yml y docs/index.md (si no existen)"]
+    }
+  ]
+}

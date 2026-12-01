@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openspec *)",
+      "Bash(npx playwright *)",
+      "mcp__playwright"
+    ]
+  },
+  "hooks": {
+    "SubagentStart": [
+      {
+        "matcher": "sdd-.*",
+        "hooks": [
+          { "type": "command", "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/skills/sdd-workflow/hooks/log-start.sh" }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "sdd-.*",
+        "hooks": [
+          { "type": "command", "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/skills/sdd-workflow/hooks/log-stop.sh" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          { "type": "command", "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/skills/sdd-workflow/hooks/gate.sh" }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "bash ${CLAUDE_PROJECT_DIR}/.claude/skills/sdd-workflow/hooks/archive-gate.sh" }
+        ]
+      }
+    ]
+  }
+}
