@@ -7,3 +7,7 @@ dist/
 .env
 .claude/settings.local.json
 .sdd/
+*:Zone.Identifier
+.DS_Store
+*:Zone.Identifier
+.DS_Store
